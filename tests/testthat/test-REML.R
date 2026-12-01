@@ -13,6 +13,8 @@ test_that("arima: ML works", {
 test_that("REML conditions work as expected", {
   x1 <- stats::arima.sim(model = list(ar = c(0.3)), n = 100)
 
+  # TODO: Needs to be updated.
+
   expect_warning(
     arima(x1, order = c(1, 0, 0), include.mean = FALSE, method = 'REML'),
     "Using 'method = \"CSS-ML\"' because REML is equivalent to ML when no intercept is present."
