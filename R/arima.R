@@ -130,7 +130,7 @@ arima <- function(x, order = c(0L, 0L, 0L),
   #
   # (arima2) Date: Dec 6, 2022
   # Revised: Jan 23, 2023
-  #          Nov 24, 2026 - Added REML capabilities.
+  #          Nov 24, 2026 - Added REML capabilities for ARMA.
   #          Dec 01, 2026 - REML capabilities for ARIMAX; supported by
   #                         Gemini 4 (Neon).
 
