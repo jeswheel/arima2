@@ -1,4 +1,4 @@
-test_that("arima: ML works", {
+test_that("arima: REML has no unexpected conditions", {
   set.seed(123)
 
   tol <- 1e-6
@@ -6,8 +6,17 @@ test_that("arima: ML works", {
   x1 <- 10 + stats::arima.sim(model = list(ar = c(0.3)), n = 100)
   x2 <- -11 + stats::arima.sim(model = list(ar = c(0.3, -0.1), ma = c(0.8)), n = 100)
 
+  xreg <- rnorm(100)
+  x3 <- 1.2*xreg + x2
+
   expect_no_condition(arima(x1, order = c(1, 0, 0), method = "REML"))
+  expect_no_condition(arima(x1, order = c(0, 0, 1), method = "REML"))
+  expect_warning(
+    arima(x1, order = c(0, 1, 0), method = "REML"),
+    "Using 'method = \"CSS-ML\"' because REML is equivalent to ML when no fixed effects are present."
+  )
   expect_no_condition(arima(x2, order = c(2, 0, 1), method = "REML"))
+  expect_no_condition(arima(x3, order = c(2, 0, 1), xreg = xreg, method = "REML"))
 })
 
 test_that("REML conditions work as expected", {
