@@ -4,6 +4,7 @@
 
 * Added REML estimation capabilities.
 * Updated the C-code usage of `diffuseControl`; the previous usage was correct for models with $d = 0$, but could have caused issues when $d \geq 1$ (though none had been detected). This feature is now turned off when $d > 0$
+* Package author list has been updated.
 
 # arima2 3.4.4
 
