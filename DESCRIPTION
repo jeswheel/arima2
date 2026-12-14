@@ -1,6 +1,6 @@
 Package: arima2
 Title: Likelihood Based Inference for ARIMA Modeling
-Version: 3.5.0
+Version: 3.5.0.9000
 Date: 2026-11-24
 Authors@R: 
     c(
