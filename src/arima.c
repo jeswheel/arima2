@@ -625,7 +625,7 @@ ARIMA_Like(SEXP sy, SEXP mod, SEXP sUP, SEXP giveResid, SEXP usePrior, SEXP sxre
   double *y = REAL(sy), *a = REAL(sa), *P = REAL(sP), *Pnew = REAL(sPn);
   double *phi = REAL(sPhi), *theta = REAL(sTheta), *delta = REAL(sDelta);
   double sumlog = 0.0, ssq = 0, *anew, *mm = NULL, *M;
-  int nu = 0, nprot = 0;
+  int nu = 0, nprot = 0, n_skipped = 0;
   Rboolean useResid = asLogical(giveResid);
   Rboolean useDiffuse = asLogical(usePrior);
   double *rsResid = NULL /* -Wall */;
@@ -798,7 +798,10 @@ ARIMA_Like(SEXP sy, SEXP mod, SEXP sUP, SEXP giveResid, SEXP usePrior, SEXP sxre
       double gain = M[0];
       for (int j = 0; j < d; j++) gain += delta[j] * M[r + j];
 
-      if (gain < 1e4 || (d == 0 && !useDiffuse)) {
+      /* Large gains can also come from stationary states near the unit circle. */
+      if (useDiffuse && n_skipped < d && gain >= 1e4) {
+        n_skipped++;
+      } else {
         nu++;
         ssq += resid * resid / gain;
         sumlog += log(gain);
