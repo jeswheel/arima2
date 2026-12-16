@@ -4,12 +4,14 @@
 #' the ARIMA model fitting approach used in [stats::arima()] by fitting
 #' model parameters via a random restart algorithm.
 #'
-#' @param diffuseControl Boolean indicator of whether or initial observations
-#'    will have likelihood values ignored if controlled by the diffuse prior,
-#'    i.e., have a Kalman gain of at least 1e4.
+#' @param diffuseControl Logical, retained for compatibility. In stationary
+#'    models no observations are omitted for diffuse initialization. In
+#'    integrated models, at most one observed step per differenced state is
+#'    omitted when its Kalman gain is at least 1e4; \code{FALSE} is ignored.
 #' @param max_iters Maximum number of random restarts for methods "CSS-ML" and
-#'    "ML". If set to 1, the results of this algorithm is the same as
-#'    [stats::arima()] if argument \code{diffuseControl} is also set as TRUE.
+#'    "ML". If set to 1, there are no random restarts. The fit can still differ
+#'    from [stats::arima()], for example when its diffuse-prior heuristic
+#'    excludes more observations.
 #'    \code{max_iters} is often not reached because the condition
 #'    \code{max_repeats} is typically achieved first.
 #' @param method Fitting method: maximum likelihood (ML), minimize conditional

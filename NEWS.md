@@ -1,5 +1,8 @@
 # arima2
 
+* Limit diffuse-prior exclusions to the number of differenced states so large
+  stationary gains no longer discard valid observations.
+
 # arima2 3.5.0
 
 * Added REML estimation capabilities.
